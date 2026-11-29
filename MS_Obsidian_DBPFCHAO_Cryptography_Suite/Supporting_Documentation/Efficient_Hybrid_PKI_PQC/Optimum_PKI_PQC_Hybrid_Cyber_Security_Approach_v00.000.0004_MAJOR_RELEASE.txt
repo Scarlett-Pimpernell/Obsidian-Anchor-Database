@@ -1,0 +1,58 @@
+The Current Public Key Infrastructure (PKI) Situation:
+
+1. Encrypted Cyphertext (Salt Secure AES Randomicity)
+
+2. Large Composite Number Public Key (For Encrypting)
+
+3. Two Large Prime Private Key Factors (For Decrypting)
+
+4. Crypto Secret (Hopefully Largely Innocent and Altogether Beautiful In Content)
+
+…
+
+Question: Can we include a salt within PKI as well, in order to make it AI and quantum secure?
+
+…
+
+Analysis:
+
+1. A9@.rt6
+2. 15
+3. Factor 1 = 3 and Factor 2 = 5
+4. Joy
+
+I feel like we can inject a salt into the Public Key (Item 2. above) as follows...
+
+--> 15 + 40 (multiple of digit one) + 9 (multiple of digit two) --> and so on and so forth for larger public keys with more digits (For example, if you have a public key of four digits, your salt could be: Public Key + 3000 + 700 + 10 + 4)
+--> This salting should be done with a wrap-around approach, where fore example, if the last integer digit is 8, and its salt is 4, then the resulting last digit should be 2
+
+In our earlier example therefore, the shared public key would no longer be 15, but actually 54, and so even if you use AI or quantum to hack or reverse engineer the private key, what the adversary would get, would in fact be salted and therefore useless... Only the generator of the PKI pair would retain the salt injection value, which could not possibly be hacked or reverse engineered, and you need this salt to recover the unsalted private key decrypted crypto secret (You would first desalt the received counterparty cyphertext by using the reverse algorithm that was used for salting, as was outlined above, and then use standard PKI algorithms with your private key to recover the counterparty crypto secret)... But what is the catch?
+
+Well... This augmented use of the PKI infrastructure would require either the pre-sharing of salts between two parties, or the use of the Obsidian HILDEGARD hash exchange algorithm to securely exchange salts before use on the public keys... But then I ask myself, why not just use the salts exchanged through HILDEGARD as the keys?... Anyways, for most people, that last thought, would simply just be to much of a wild idea i suppose...
+
+…
+
+Conclusion:
+
+I think that after this small mind exercise, it has become apparent, that we all need to move rapidly away from using the PKI infrastructure... It is becoming a serious cyber vulnerability!... We have a very, very, good alternative now, with Obsidian Cryptography standards (PIO, FINA, and HILDEGARD).
+
+One final point, is that I know people would like a hybrid PKI-PQC approach, this public key salting protocol described herein, does infact achieve this, in a most efficient manner, without massiely changing PKI infrastructure, and also, without fully having to run both entire PKI and PQC algorithms in the complete data exchange process (You simply run the full PKI process, with a small augmenting part of the PQC process, and therefore save much compute cost).
+
+…
+
+A Little Later, After Having Cracked Open Another Cerveza:
+
+--> Let's infact make things even simpler, and more compute efficient
+--> Just use the full Obsidian PIO-FINA-HILDEGARD algorithm on the PKI public key, before sharing
+--> In this way, no existing PKI anything has to change... Simply add another PQC stage before sharing the PKI public keys... This is a trivial requirement for most situations
+--> The benefit is, that we have full PKI and PQC cyber security, even though only one of the counterparties incurs the burden of double computation to overcome dual PKI-PQC encryption... The encrypting counterparty simply uses all the existing PKI infrastructure as is, without any changes or overhead, which is a massive win... As for the key generating counterparty, who will need to decrypt, there is still a big win... But how?
+--> Well, because you are applying the PQC algorithm only to the PKI public key, this means that in most situations, where the crypto secret is of a character length/size/count which exceeds that of the PKI public key, you literally get all the PQC encryption for free, no matter how long/large the underlying crypto secret becomes... Voila!
+--> Enjoy...
+--> But, one more consideration... You can do this all of this as is... But, you don't have 'absolute' efficiency or security, unless you re-adjust the Obsidian PQC PIO-FINA-HILDEGARD algorithms, to work only on integer digits (0 to 9)… If you do this, compute efficiency will increase by a factor of >25x, and the security stance will of course be maximised, because wrap-around will actually obfuscate all key digits properly, and also the resulting cyphertexts will be fully obfuscated, rather than partially obfuscated (if you encode and encrypt using the ACII Extended character set (0 to 255), then obviously, a lot of crypto secret characters will potentially remain unencrypted, which is of course a partial cyber vulnerability)
+--> If you need help with re-formulating the Obsidian PQC algorithms for hybrid PKI-PQC, because you simply can't do it yourself for some reason, then please do get in touch... I would be more than happy to help
+
+…
+
+Appendix:
+
++CORRECTION --> Just as a mere hand-holding exercise for those who are a little slow, the encrypting counterparty, will infact need to PQC decrypt the received hybrid public key, using the Obsidian PIO-FINA-HILDEGARD algorithms, in order to recover the vanilla PKI public key, before encrypting using the existing PKI infrastructure, and sending their cyphertext to the originating counterparty... This means that although now efficient-hybrid PKI-PQC have been used to share data, the encrypting counterparty, will also need to run the Obsidian PQC algorithms, but like I said, only on the received hybrid PKI public key, and so potentially very efficient, as we are assuming that underlying vanilla PKI public keys, will tend to nearly always be much smaller/shorter than the crypto secrets that they secure
