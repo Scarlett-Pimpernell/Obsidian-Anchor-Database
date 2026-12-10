@@ -24,7 +24,7 @@ Configure Task Scheduler - On the intended projecting computer (The one which wi
 
 Use Built In Windows 11 Home Wireless Display Functionality To Accept A Projection
 1. Power down the intended projecting computer.
-2. Install the necessary Wireless Display windows capability (I had to use the following PowerShell command, followed by a restart of my computer, in order to push through the Windows Update install (This should be done on the computer whose display you wish to accept a projection into, from the other powered down machine which will be projecting.
+2. Install the necessary Wireless Display windows capability (I had to use the following PowerShell command, followed by a restart of my computer, in order to push through the Windows Update install: DISM /Online /Add-Capability /CapabilityName:App.WirelessDisplay.Connect~~~~0.0.1.0 {This should be done on the computer whose display you wish to accept a projection into, from the other powered down machine which will be projecting}).
 3. Use Windows Search to find the Projection Settings window... Here, if it is installed properly, you will see setting like: 1. Launch the Wireless Display app to project to this PC; and 2. Ask to project to this PC; etc_... You want to click the first option (Launch...)… 
 4. Now that you Wireless Display computer is actively listening for projection attempts, power on your intended projecting computer... It should automatically attempt to project to your Wireless Display.
 5. The first time you attempt to project to the device from the intended projecting computer, you will have to click a popup setting to share mouse and keyboard, from the projecting side, while logged in as a user.
