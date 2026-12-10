@@ -38,7 +38,7 @@ $FilteredTargetDevices | ForEach-Object {
 }
 
 # Invoke the wireless display script
-& "$PSScriptRoot\MS_Obsidian_Wireless_Display_Auto_Connect_v00.000.0003_MAJOR_RELEASE.ps1" `
+& "$PSScriptRoot\MS_Obsidian_Wireless_Display_Auto_Connect_v00.000.0004_MAJOR_RELEASE.ps1" `
     -TargetDevices $FilteredTargetDevices `
     -DisplayMode $DisplayMode `
     -SearchTimeoutSeconds $SearchTimeoutSeconds `

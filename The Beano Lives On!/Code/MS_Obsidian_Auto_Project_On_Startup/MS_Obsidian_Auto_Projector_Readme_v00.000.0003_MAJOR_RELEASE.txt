@@ -27,5 +27,15 @@ Use Built In Windows 11 Home Wireless Display Functionality To Accept A Projecti
 2. Install the necessary Wireless Display windows capability (I had to use the following PowerShell command, followed by a restart of my computer, in order to push through the Windows Update install: DISM /Online /Add-Capability /CapabilityName:App.WirelessDisplay.Connect~~~~0.0.1.0 {This should be done on the computer whose display you wish to accept a projection into, from the other powered down machine which will be projecting}).
 3. Use Windows Search to find the Projection Settings window... Here, if it is installed properly, you will see setting like: 1. Launch the Wireless Display app to project to this PC; and 2. Ask to project to this PC; etc_... You want to click the first option (Launch...)… 
 4. Now that you Wireless Display computer is actively listening for projection attempts, power on your intended projecting computer... It should automatically attempt to project to your Wireless Display.
-5. The first time you attempt to project to the device from the intended projecting computer, you will have to click a popup setting to share mouse and keyboard, from the projecting side, while logged in as a user.
+5. The first time you manually attempt to project to the device from the intended projecting computer, you will have to click a popup setting to share mouse and keyboard, from the projecting side, while logged in as a user... This will then remember the connection, and add the projection pair to the Wireless Display computer (projection receiver) allowed connections list, for automatic connection in the future...
 6. Done!
+
+…
+
+Nota Benes 0001: You will need to set up your computer to automatically connect to your wireless network when it switches on... You can do this on the login screen.
+
+Nota Bene 0002: You may need to unrestrict script execution on your particular intended projector computer.
+
+Nota Bene 0003: You also may need to unblock both of the PowerShell scripts once deployed to your location of choice... Do this via right click --> properties.
+
+Nota Bene 0004: Finally, you need to give log on as batch job rights to the user which you set up the scheduled task to run on, on the intended projector computer... This final setting is only available on I believe Windows Pro and Server families... Not Home edition, which is what most people are on... Shame... You could upgrade though, if you need the functionality... I suppose you could try auto login settings if there are any, and then just change the scheduled task to run directly after login instead... Be my guest... Give it a try... I've lost my stamina here for this one for now I'm afraid!!!
