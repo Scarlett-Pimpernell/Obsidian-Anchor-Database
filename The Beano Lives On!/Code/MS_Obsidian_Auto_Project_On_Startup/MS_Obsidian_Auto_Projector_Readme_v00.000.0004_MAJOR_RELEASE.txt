@@ -39,3 +39,7 @@ Nota Bene 0002: You may need to unrestrict script execution on your particular i
 Nota Bene 0003: You also may need to unblock both of the PowerShell scripts once deployed to your location of choice... Do this via right click --> properties.
 
 Nota Bene 0004: Finally, you need to give log on as batch job rights to the user which you set up the scheduled task to run on, on the intended projector computer... This final setting is only available on I believe Windows Pro and Server families... Not Home edition, which is what most people are on... Shame... You could upgrade though, if you need the functionality... I suppose you could try auto login settings if there are any, and then just change the scheduled task to run directly after login instead... Be my guest... Give it a try... I've lost my stamina here for this one for now I'm afraid!!!
+
+…
+
+And one more thing... If currently being projected to, as the Wireless Display computer... you can interrupt and close a projection, by using the (Windows Key + P), pressed together at the same time (Windows key first I think, followed closely by P, while still holding down the windows key).
