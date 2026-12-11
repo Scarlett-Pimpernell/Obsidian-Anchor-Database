@@ -32,7 +32,7 @@ Use Built In Windows 11 Home Wireless Display Functionality To Accept A Projecti
 
 …
 
-Nota Benes 0001: You will need to set up your computer to automatically connect to your wireless network when it switches on... You can do this on the login screen.
+Nota Benes 0001: You will need to set up your intended projector computer to automatically connect to your wireless network when it switches on... You can do this on the login screen... Also, please remember that the Wireless Display computer that you intend to display content on, must I think also at some point be connected to the same Wireless network, before launching await from the projection settings window in Windows 11...
 
 Nota Bene 0002: You may need to unrestrict script execution on your particular intended projector computer.
 
