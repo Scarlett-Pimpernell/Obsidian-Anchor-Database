@@ -43,3 +43,7 @@ Nota Bene 0004: Finally, you need to give log on as batch job rights to the user
 …
 
 And one more thing... If currently being projected to, as the Wireless Display computer... you can interrupt and close a projection, by using the (Windows Key + P), pressed together at the same time (Windows key first I think, followed closely by P, while still holding down the windows key).
+
+…
+
+As for the the Windows Home restriction,  fear not, you can still manually project if you want to.... Just a bit clunky, compared to auto project on power on... ALSO, while I'm still typing in this document, I highly recommend that you use a good chat engine to guide you through the process... Just copy and paste in the readme, and upload the two PowerShell scripts... Ask it to guide you through the process... Should do the trick!
