@@ -1,0 +1,46 @@
+--How can I match each trade to the latest quote at or before its timestamp for the same stock?
+--This solution has been built in T-SQL, but I'm sure you would find it easy to port over to whatever version of SQL syntax that your usecase database runs with...
+
+
+--GLOBAL VARIABLES:
+
+
+
+
+--EXTRACTION:
+
+Declare @Trades Table ([Trade_ID] Bigint, [Symbol] Varchar(100), [Timestamp] Datetime, [Trade_Price] Decimal(38, 1))
+Insert Into @Trades ([Trade_ID], [Symbol], [Timestamp], [Trade_Price])
+Values
+(1, 'A', '2026.11.01 09:30:02', 100.1),
+(2, 'A', '2026.11.01 09:30:05', 100.3), 
+(3, 'B', '2026.11.01 09:30:01', 200.1), 
+(4, 'B', '2026.11.01 09:30:05', 200.4), 
+(5, 'C', '2026.11.01 09:30:05', 100.0)
+
+Declare @Quotes Table ([Symbol] Varchar(100), [Timestamp] Datetime, [Bid] Decimal(38, 1))
+Insert Into @Quotes ([Symbol], [Timestamp], [Bid])
+Values
+('B', '2026.11.01 09:30:04', 200.2),
+('A', '2026.11.01 09:30:03', 100.2),
+('B', '2026.11.01 09:30:02', 200.0),
+('A', '2026.11.01 09:30:00', 100.0)
+
+
+--TRANSFORMATION:
+
+
+
+--LOAD:
+Select
+	A.[Trade_ID] As [Trade_ID],
+	A.[Symbol] As [Symbol],
+	Left(Cast(A.[Timestamp] As Time), 8) As [Trade_Time],
+	Left(Cast(B.[Timestamp] As Time), 8) As [Matched_Quote_Time],
+	B.[Bid] As [Bid]
+From @Trades A
+Left Join @Quotes B
+	On (B.[Symbol] = A.[Symbol] And B.[Timestamp] <= A.[Timestamp])
+Left Join @Quotes C
+	On (C.[Symbol] = A.[Symbol] And C.[Timestamp] <= A.[Timestamp] And C.[Timestamp] > B.[Timestamp])
+Where C.[Symbol] Is Null
