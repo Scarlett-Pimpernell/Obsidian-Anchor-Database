@@ -1,5 +1,6 @@
 --How can I match each trade to the latest quote at or before its timestamp for the same stock?
 --This solution has been built in T-SQL, but I'm sure you would find it easy to port over to whatever version of SQL syntax that your usecase database runs with...
+--Please be aware, that if multiple quotes share the same timestamp for the same symbol, then the output will automatically return the lower quote at the moment... You could change this to return the highest quote yourself, with very little effort to yourself {simply changing the Min() to a Max() infact}... Alternatively, you may indeed want to return all simultaneous quotes for the same trade, which intersect or directly preceed (in which case, simply remove the Min()s and the Group By sourcecode line)... Without more requirements specification though, I'll leave it as is for now...
 
 
 --GLOBAL VARIABLES:
@@ -34,13 +35,15 @@ Values
 --LOAD:
 Select
 	A.[Trade_ID] As [Trade_ID],
-	A.[Symbol] As [Symbol],
-	Left(Cast(A.[Timestamp] As Time), 8) As [Trade_Time],
-	Left(Cast(B.[Timestamp] As Time), 8) As [Matched_Quote_Time],
-	B.[Bid] As [Bid]
+	Min(A.[Symbol]) As [Symbol],
+	Min(A.[Timestamp]) As [Trade_Time],
+	B.[Timestamp] As [Matched_Quote_Time],
+	Min(B.[Bid]) As [Bid]
 From @Trades A
 Left Join @Quotes B
 	On (B.[Symbol] = A.[Symbol] And B.[Timestamp] <= A.[Timestamp])
 Left Join @Quotes C
 	On (C.[Symbol] = A.[Symbol] And C.[Timestamp] <= A.[Timestamp] And C.[Timestamp] > B.[Timestamp])
 Where C.[Symbol] Is Null
+Group By A.[Trade_ID], B.[Timestamp]
+--Order By [Trade_ID] Asc --This line is only for testing, in order to maintain [Trade_ID] order, as in the example, and shouldn't be used in production, as it is very compute slow...
